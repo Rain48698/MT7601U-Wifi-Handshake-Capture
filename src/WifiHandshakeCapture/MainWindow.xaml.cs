@@ -1,11 +1,13 @@
 using System.Collections.ObjectModel;
 using System.ComponentModel;
+using System.Diagnostics;
 using System.IO;
 using System.Text;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Navigation;
 using System.Windows.Threading;
 using Microsoft.Win32;
 using WifiHandshakeCapture.Services;
@@ -31,6 +33,8 @@ public partial class MainWindow : Window
     private bool _deauthRunning;
     private bool _busy;
     private bool _closingHandled;
+    private bool _closingInProgress;
+    private bool _cleanupDone;
     private bool _saveInProgress;
     private bool _updatingClients;
     private bool _suppressTargetSelection;
@@ -113,6 +117,8 @@ public partial class MainWindow : Window
         try
         {
             Log("WifiHandshakeCapture 启动，版本 " + AppPaths.AppVersion);
+            Log("作者：Rain48698  |  GitHub：https://github.com/Rain48698");
+            Log("程序为开源项目，仅供用于研究测试，请勿用于违法行为！");
             if (File.Exists(AppPaths.WslConfigMarker))
             {
                 Log("发现上次未恢复的 WSL 内核配置，先自动恢复...");
@@ -994,10 +1000,16 @@ public partial class MainWindow : Window
 
     private async void Window_Closing(object? sender, CancelEventArgs e)
     {
-        if (_closingHandled) return;
+        if (_cleanupDone) return;
         e.Cancel = true;
+        if (_closingInProgress) return;
+        _closingInProgress = true;
         _closingHandled = true;
         IsEnabled = false;
+        // Let this Closing event return (with Cancel=true) before any re-entrant Close().
+        // Without yielding, synchronous cleanup can call Close() inside this event and leave
+        // the window cancelled+disabled (appears frozen).
+        await Task.Yield();
         Log("正在退出并清理（会停止抓包、断开 USB 直通并恢复原 .wslconfig）...");
         try
         {
@@ -1015,7 +1027,18 @@ public partial class MainWindow : Window
         {
             Log("退出清理时出错: " + ex.Message);
         }
+        _cleanupDone = true;
         Close();
+    }
+
+    private void AuthorLink_RequestNavigate(object sender, RequestNavigateEventArgs e)
+    {
+        try
+        {
+            Process.Start(new ProcessStartInfo(e.Uri.AbsoluteUri) { UseShellExecute = true });
+        }
+        catch { }
+        e.Handled = true;
     }
 
     private static string TrimText(string s, int max) => s.Length <= max ? s : s[..max] + "...";

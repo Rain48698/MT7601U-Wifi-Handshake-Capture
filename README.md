@@ -5,9 +5,15 @@
 [![.NET](https://img.shields.io/badge/.NET-8.0-512bd4)](#)
 [![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 
+**简体中文** | [English](README.en.md)
+
 这是一款专门面向 **MT7601U（MediaTek 802.11n USB 无线网卡，VID:PID `148f:7601`）** 的 Windows 图形化 WiFi 握手包抓取工具。它把 **WSL2、定制内核、USB 直通、monitor 模式、信道扫描、客户端发现、定向 deauth、EAPOL 握手识别和 hashcat `.22000` 转换** 全部封装进一个可执行文件里，换一台 Windows 电脑也能一键部署使用。
 
 > English summary: A Windows WPF + WSL2 toolkit dedicated to the **MT7601U** USB Wi-Fi adapter. It deploys a custom WSL2 kernel with built-in `mt7601u`/`mac80211`/`cfg80211`/USBIP drivers, passes the USB adapter through, scans 2.4 GHz APs, captures WPA/WPA2 4-way handshakes with targeted deauthentication, and outputs `.pcap` + hashcat `.22000`.
+
+> 作者：**Rain48698** · GitHub：<https://github.com/Rain48698>
+>
+> 程序为开源项目，仅供用于研究测试，请勿用于违法行为！
 
 ## 为什么做这个
 
@@ -95,7 +101,8 @@ hashcat -m 22000 capture.22000 wordlist.txt
 │  └─ README.md                # GPL-2.0 源码说明
 ├─ rootfs/                     # 精简 Ubuntu rootfs 构建脚本
 ├─ tools/inject.c              # 静态注入回退程序
-├─ README.md
+├─ README.md                   # 简体中文（默认）
+├─ README.en.md                # English
 └─ LICENSE                     # MIT（内核产物为 GPL-2.0）
 ```
 
@@ -135,6 +142,7 @@ sudo bash rootfs/build_rootfs.sh
 dist/
 ├─ WifiHandshakeCapture.exe
 ├─ README.md
+├─ README.en.md
 └─ assets/
    ├─ bzImage
    └─ rootfs.tar.gz
@@ -148,6 +156,14 @@ dist/
 - 定向 deauth 需要先观察到客户端活动，或手动填写客户端 MAC；完全静默的客户端可能暂时无法发现。
 - `.22000` 转换依赖抓到的 EAPOL 对完整性；失败时 pcap 仍会保留，可用 Wireshark / hcxtools 进一步处理。
 - 扫描和抓包仅针对 2.4GHz 信道；请仅在你拥有或获授权的网络中使用。
+
+## 作者
+
+- **Rain48698**
+- GitHub：<https://github.com/Rain48698>
+- 项目仓库：<https://github.com/Rain48698/MT7601U-Wifi-Handshake-Capture>
+
+程序为开源项目，仅供用于研究测试，请勿用于违法行为！
 
 ## License
 

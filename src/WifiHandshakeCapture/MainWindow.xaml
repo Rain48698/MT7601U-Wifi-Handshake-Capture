@@ -33,6 +33,12 @@
             </GroupBox>
         </StackPanel>
 
+        <TextBlock DockPanel.Dock="Bottom" Margin="2,8,2,0" Foreground="#555" TextWrapping="Wrap" FontSize="12">
+            <Run Text="作者：Rain48698  |  GitHub："/><Hyperlink NavigateUri="https://github.com/Rain48698" RequestNavigate="AuthorLink_RequestNavigate"><Run Text="https://github.com/Rain48698"/></Hyperlink>
+            <LineBreak/>
+            <Run Text="程序为开源项目，仅供用于研究测试，请勿用于违法行为！"/>
+        </TextBlock>
+
         <Grid Margin="0,6,0,0">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="400"/>

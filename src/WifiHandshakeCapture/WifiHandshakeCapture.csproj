@@ -9,6 +9,11 @@
     <RootNamespace>WifiHandshakeCapture</RootNamespace>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <Version>1.0.0</Version>
+    <Authors>Rain48698</Authors>
+    <Company>Rain48698</Company>
+    <Product>MT7601U WiFi Handshake Capture</Product>
+    <Description>MT7601U WiFi handshake capture tool for Windows (WPF + WSL2 custom kernel)</Description>
+    <RepositoryUrl>https://github.com/Rain48698/MT7601U-Wifi-Handshake-Capture</RepositoryUrl>
     <SelfContained>true</SelfContained>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <PublishSingleFile>true</PublishSingleFile>
