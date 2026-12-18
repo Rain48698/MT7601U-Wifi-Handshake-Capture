@@ -1,0 +1,28 @@
+# local build / release outputs
+dist/
+*.zip
+*.pcap
+*.pcapng
+*.22000
+*.cap
+
+# .NET
+bin/
+obj/
+.vs/
+*.user
+
+# Python
+__pycache__/
+*.pyc
+
+# kernel / rootfs build artifacts
+kernel/src/
+kernel/out/
+rootfs/rootfs/
+rootfs/out/
+rootfs/rootfs.tar.gz
+
+# local runtime
+logs/
+*.log
